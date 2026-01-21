@@ -1,0 +1,24 @@
+services:
+  backend:
+    build:
+      context: ./typeBackend 
+    ports:
+      - "3000:3000"
+    container_name: mi_backend
+    networks:
+      - mi_red
+
+  frontend:
+    build:
+      context: ./inViewerFront  # Ruta a la carpeta de tu frontend
+    ports:
+      - "4000:80"          # Mapea el puerto del host (3000) al del contenedor (80, el de NGINX)
+    container_name: mi_frontend
+    depends_on:
+      - backend            # Asegura que el backend se inicie primero
+    networks:
+      - mi_red
+
+networks:
+  mi_red:
+    driver: bridge
